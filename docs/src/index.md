@@ -1,60 +1,23 @@
 # Garlic.jl
 
-[Garlic.jl](https://github.com/cropbox/Garlic.jl) is a reimplementation of garlic model using [Cropbox](https://github.com/cropbox/Cropbox.jl) framework. The [original model](https://github.com/uwkimlab/cropbox-garlic) was written in C++ and published in "[A process-based model for leaf development and growth in hardneck garlic (*Allium sativum*)](https://doi.org/10.1093/aob/mcz060)".
+Garlic.jl simulates the development and growth of hardneck garlic. Starting
+with hourly weather and a planting date, you can follow individual leaves as
+they appear, the green canopy as it expands and ages, and the dry matter that
+accumulates in the bulb.
 
-## Installation
+**Start with [Run a Season](@ref garlic-first-run).** The weather and cultivar
+are included. You will plot leaf and bulb dry mass without writing any model
+equations. Then follow that result [inside the plant](@ref garlic-model), or
+[change the configuration](@ref garlic-config) for a different run.
 
-```julia
-using Pkg
-Pkg.add("Garlic")
-```
+## Where the model comes from
 
-## Getting Started
+The [original C++ model](https://github.com/uwkimlab/cropbox-garlic) and the
+[*Annals of Botany* study](https://doi.org/10.1093/aob/mcz060) describe leaf
+development and expansion. The [*Frontiers in Plant Science* study](https://doi.org/10.3389/fpls.2022.783810)
+describes the integrated biomass and yield model implemented in Cropbox.
 
-```@setup garlic
-ENV["UNITFUL_FANCY_EXPONENTS"] = true
-```
-
-```@example garlic
-using Cropbox
-using Garlic
-```
-
-The model is a system named `Model` defined in `Garlic` module.
-
-```@example garlic
-parameters(Garlic.Model; alias = true, recursive = true)
-```
-
-As the parameter list goes quite long, let's try a parameter set included in the package. It was calibrated for Korean Mountain (KM) cultivar planted and grown in Seattle as described in the [paper](https://doi.org/10.1093/aob/mcz060).
-
-```@example garlic
-config = @config Garlic.Examples.AoB.KM_2014_P2_SR0
-```
-
-Simulation is run until `stop` condition is met which corresponds to the number of *hours* (`calendar.count`) between starting (`calendar.init`) and ending date (`calendar.last`)  as specified in the configuration above. The output of simulation is `snap`-ped each day, not by every hour, to reduce overhead.
-
-```@example garlic
-r = simulate(Garlic.Model; config, stop = "calendar.count", snap = 1u"d")
-; # hide
-```
-
-The output data frame can be now used for making some plots. Here is a plot replicating [Fig. 3.D](https://academic.oup.com/view-large/figure/198476944/mcz060f0003.jpg) from the paper showing leaf development over time.
-
-```@example garlic
-visualize(r, :time, [:leaves_appeared, :leaves_mature, :leaves_dropped]; kind = :line)
-```
-
-Another plot replicating [Fig. 4.D](https://academic.oup.com/view-large/figure/198476946/mcz060f0004.jpg) from the paper showing the area of green leaf taking account of leaf aging.
-
-```@example garlic
-visualize(r, :time, :green_leaf_area; kind = :line)
-```
-
-Similarly, dry biomass of organ types per plant can be visualized.
-
-```@example garlic
-visualize(r, :time, [:leaf_mass, :bulb_mass, :total_mass]; kind = :line)
-```
-
-For more information about using the framework such as `simulate()` and `visualize()` functions, please refer to the [Cropbox documentation](http://cropbox.github.io/Cropbox.jl/stable/).
+The [Garlic workshop notebook](https://github.com/cropbox/cropbox-workshop-2025/blob/main/02-Garlic.ipynb)
+extends the exercise to planting dates and field observations. For the Julia
+framework shared with other crop models, see the
+[Cropbox manual](https://cropbox.github.io/Cropbox.jl/stable/).
