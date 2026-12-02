@@ -27,12 +27,7 @@ season = result[result.DAP .> 0u"d", :]
 
 ```@example leaves
 visualize(season, :DAP, [:leaves_appeared, :leaves_mature, :leaves_dropped];
-    backend = :Makie,
     kind = :step,
-    names = ["Appeared", "Mature", "Dropped"],
-    colors = [:darkgreen, :midnightblue, :sienna],
-    linestyle = [:solid, :dash, :dashdot],
-    xlab = "Days after planting",
     ylab = "Leaves per plant",
 )
 ```
@@ -41,14 +36,7 @@ The first staircase rises when new tips appear. The other two follow as
 leaves finish expanding and eventually drop. Now look at area instead:
 
 ```@example leaves
-visualize(season, :DAP, :green_leaf_area;
-    backend = :Makie,
-    kind = :line,
-    color = :darkgreen,
-    legend = false,
-    xlab = "Days after planting",
-    ylab = "Green leaf area per plant",
-)
+visualize(season, :DAP, :green_leaf_area; kind = :line)
 ```
 
 In this run the area peaks after all leaf tips have appeared, then declines

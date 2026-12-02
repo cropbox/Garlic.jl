@@ -47,11 +47,7 @@ last(season, 1)[:, [:DAP, :leaf_mass, :bulb_mass, :total_mass]]
 
 ```@example season
 p = visualize(season, :DAP, [:leaf_mass, :bulb_mass, :total_mass];
-    backend = :Makie,
     kind = :line,
-    names = ["Leaf", "Bulb", "Whole plant"],
-    colors = [:darkgreen, :sienna, :midnightblue],
-    linestyle = [:dash, :solid, :dashdot],
     xlab = "Days after planting",
     ylab = "Dry mass per plant",
 )
