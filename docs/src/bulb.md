@@ -37,9 +37,7 @@ the rate saved from the previous update, adds the nonstructural term to form
 starts at `bulb_carbon`. This is a calculation sequence, not a calendar of
 growth stages or a picture of carbon moving between organs.
 
-## Check the output
-
-With `season` from the first run you can check the definition on every saved day:
+## When does the bulb receive more than the leaves?
 
 ```@setup bulb
 using Cropbox, Garlic
@@ -48,10 +46,35 @@ result = simulate(Garlic.Model;
     config = Garlic.Examples.AoB.KM_2014_P2_SR0,
     stop = "calendar.count",
     snap = s -> Dates.hour(s.calendar.time') == 12,
-    target = [:DAP, :bulb_mass, :bulb_structural_mass, :nonstructural_carbon_mass],
+    target = [:DAP, :leaf_carbon, :bulb_carbon, :bulb_mass,
+        :bulb_structural_mass, :nonstructural_carbon_mass],
 )
 season = result[result.DAP .> 0u"d", :]
 ```
+
+Use the same `season` table as in [Run a Season](@ref garlic-first-run).
+This time, plot the rates allocated to the two organs rather than their masses:
+
+```@example bulb
+p = visualize(season, :DAP, [:leaf_carbon, :bulb_carbon];
+    kind = :line,
+    ylab = "Allocation rate per plant",
+)
+Cropbox.writeimage("assets/allocation-rates.svg", p) # hide
+nothing # hide
+```
+
+![Leaf and bulb allocation rates at local noon through the simulated season](assets/allocation-rates.svg)
+
+Early in vegetative growth the leaf rate is higher. The bulb gets a larger
+share after floral initiation, even before the scape is visible. Both rates
+can fall together when less carbon is available. The units are grams per
+day, but each value is the rate at noon, not the total allocated over that
+day.
+
+## Check the output
+
+You can also check the bulb mass definition on every saved day:
 
 ```@example bulb
 components = season.bulb_structural_mass .+ season.nonstructural_carbon_mass

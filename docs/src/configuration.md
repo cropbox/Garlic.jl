@@ -26,20 +26,28 @@ constructs the change. Use the same spelling of the key as the base
 configuration when overriding it. The later entry replaces the earlier one
 without modifying `base`; 80 cm is a trial input, not a recommended value.
 
+Compare the packaged 65 cm setting and the 80 cm trial under the same
+weather. Save one value per day at local noon after planting:
+
 ```@example configure
-trial = simulate(Garlic.Model;
-    config,
+p = visualize(Garlic.Model, :DAP, :green_leaf_area;
+    group = [base, config],
     stop = "calendar.count",
-    snap = s -> Dates.hour(s.calendar.time') == 12,
-    target = [:DAP, :green_leaf_area],
-);
-maximum(trial.green_leaf_area)
+    snap = s -> s.DAP' > 0u"d" && Dates.hour(s.calendar.time') == 12,
+    kind = :line,
+    names = ["65 cm (packaged)", "80 cm (trial)"],
+    ylab = "Green leaf area per plant",
+)
+Cropbox.writeimage("assets/leaf-length-comparison.svg", p) # hide
+nothing # hide
 ```
 
-Compare this peak green area per plant with
-`maximum(season.green_leaf_area)` from the [original run](@ref garlic-first-run).
-`target` selects what to record; it does not remove other processes from
-the simulation.
+![Simulated green leaf area through the same season for the packaged and trial leaf-length settings](assets/leaf-length-comparison.svg)
+
+Increasing the reference length raises peak green area from about 478 to
+644 cm² per plant in this run, without changing how many leaf tips appear.
+These are two simulations, not evidence that one setting fits field
+measurements better.
 
 ## Which system owns the setting?
 
@@ -86,4 +94,4 @@ When using a different site or year, also set `Calendar.init` and
 sun model, and the appropriate planting and emergence settings. Replacing
 the weather table alone does not change those settings. For comparing
 planting dates and working with observations, see the
-[Garlic workshop](https://github.com/cropbox/cropbox-workshop-2025/blob/main/02-Garlic.ipynb).
+[2025 Cropbox Workshop notebook on garlic](https://github.com/cropbox/cropbox-workshop-2025/blob/main/02-Garlic.ipynb).

@@ -17,7 +17,8 @@ The [original C++ model](https://github.com/uwkimlab/cropbox-garlic) and the
 development and expansion. The [*Frontiers in Plant Science* study](https://doi.org/10.3389/fpls.2022.783810)
 describes the integrated biomass and yield model implemented in Cropbox.
 
-The [Garlic workshop notebook](https://github.com/cropbox/cropbox-workshop-2025/blob/main/02-Garlic.ipynb)
-extends the exercise to planting dates and field observations. For the Julia
+[Cropbox Workshop 2025](https://github.com/cropbox/cropbox-workshop-2025)
+includes a [garlic notebook](https://github.com/cropbox/cropbox-workshop-2025/blob/main/02-Garlic.ipynb)
+that extends the exercise to planting dates and field observations. For the Julia
 framework shared with other crop models, see the
 [Cropbox manual](https://cropbox.github.io/Cropbox.jl/stable/).

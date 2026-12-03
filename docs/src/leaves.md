@@ -46,6 +46,35 @@ correspond to the model trajectories in panels 3D and 4D of the
 [leaf development study](https://doi.org/10.1093/aob/mcz060); the plots here
 are simulations, not the field observations.
 
+## Compare appeared leaves with field counts
+
+The Seattle experiment also recorded leaf counts on plants in the field.
+Load the observations for the **same** cultivar (Korean Mountain), planting
+year (2014), and planting group (2) used in [Run a Season](@ref garlic-first-run).
+In the field table, planting is day 1; in the model it is day 0. Subtract
+one day before pairing the observations with the saved model output.
+
+```@example leaves
+observed = Garlic.Examples.AoB.loaddata(:KM, 2014, 2)
+observed.DAP .-= 1u"d"
+@assert length(observed.DAP) == 22 && allunique(observed.DAP) && all(in(season.DAP), observed.DAP) # hide
+p = visualize(observed, season, :leaves => :leaves_appeared;
+    index = :DAP,
+    xlab = "Observed leaves per plant",
+    ylab = "Simulated leaves per plant",
+)
+Cropbox.writeimage("assets/leaf-count-comparison.svg", p) # hide
+nothing # hide
+```
+
+![Observed mean leaf count and simulated leaf count at the 22 Seattle sampling dates, plotted against the line of agreement](assets/leaf-count-comparison.svg)
+
+Each point is one sampling date. When the field mean is between three and
+seven leaves, the points lie below the diagonal: fewer tips have appeared on
+the simulated plant. Later both counts approach ten. The field mean can be
+fractional; the simulated plant has whole leaves. This is a comparison with
+the same experiment, not an independent validation.
+
 ## How does a leaf enter the canopy?
 
 1. `Garlic.Phenology` keeps track of initiation and appearance. An initiated
