@@ -1,3 +1,11 @@
 [deps]
 Cropbox = "a904b226-abf1-11e9-2713-059ba252a964"
 Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+Garlic = "154c3855-1f1e-46e8-b837-ca60023b1bfc"
+
+[sources]
+Garlic = {path = ".."}
+
+[compat]
+Cropbox = "0.4.4"
+Documenter = "1"
