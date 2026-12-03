@@ -46,6 +46,7 @@ result = simulate(Garlic.Model;
     config = Garlic.Examples.AoB.KM_2014_P2_SR0,
     stop = "calendar.count",
     snap = s -> Dates.hour(s.calendar.time') == 12,
+    verbose = false,
     target = [:DAP, :leaf_carbon, :bulb_carbon, :bulb_mass,
         :bulb_structural_mass, :nonstructural_carbon_mass],
 )
@@ -87,5 +88,5 @@ This checks how an output is constructed; it does not validate the prediction
 against field data. For an area-based comparison, `dry_yield` multiplies
 `bulb_mass` by the current plant density. `fresh_yield` then accounts for bulb
 moisture. Match the mass basis and units to the measurements before comparing.
-The [integrated model paper](https://doi.org/10.3389/fpls.2022.783810)
-describes the biomass and yield evaluation.
+[Yun et al. (2022)](@ref garlic-yun-2022) compared simulated biomass and
+yield with field measurements.

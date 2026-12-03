@@ -22,6 +22,7 @@ result = simulate(Garlic.Model;
     config,
     stop = "calendar.count",
     snap = s -> Dates.hour(s.calendar.time') == 12,
+    verbose = false, # hide
 );
 nothing # hide
 ```

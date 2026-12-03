@@ -16,9 +16,11 @@ makedocs(
         "How the Model Works" => [
             "From Weather to Bulb" => "model.md",
             "Leaf Appearance and Expansion" => "leaves.md",
+            "Inside Leaf Development" => "leaf-development.md",
             "Bulb Dry Mass" => "bulb.md",
         ],
         "Configure a Run" => "configuration.md",
+        "References" => "references.md",
     ],
 )
 

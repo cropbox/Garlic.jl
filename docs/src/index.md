@@ -12,10 +12,9 @@ equations. Then follow that result [inside the plant](@ref garlic-model), or
 
 ## Where the model comes from
 
-The [original C++ model](https://github.com/uwkimlab/cropbox-garlic) and the
-[*Annals of Botany* study](https://doi.org/10.1093/aob/mcz060) describe leaf
-development and expansion. The [*Frontiers in Plant Science* study](https://doi.org/10.3389/fpls.2022.783810)
-describes the integrated biomass and yield model implemented in Cropbox.
+[Hsiao et al. (2019)](@ref garlic-hsiao-2019) developed the [original C++ model](https://github.com/uwkimlab/cropbox-garlic)
+of leaf development and expansion. [Yun et al. (2022)](@ref garlic-yun-2022)
+linked those processes to biomass and bulb yield in Cropbox.
 
 [Cropbox Workshop 2025](https://github.com/cropbox/cropbox-workshop-2025)
 includes a [garlic notebook](https://github.com/cropbox/cropbox-workshop-2025/blob/main/02-Garlic.ipynb)

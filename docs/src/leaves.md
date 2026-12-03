@@ -20,6 +20,7 @@ result = simulate(Garlic.Model;
     config = Garlic.Examples.AoB.KM_2014_P2_SR0,
     stop = "calendar.count",
     snap = s -> Dates.hour(s.calendar.time') == 12,
+    verbose = false,
     target = [:DAP, :leaves_appeared, :leaves_mature, :leaves_dropped, :green_leaf_area],
 )
 season = result[result.DAP .> 0u"d", :]
@@ -41,10 +42,9 @@ visualize(season, :DAP, :green_leaf_area; kind = :line)
 
 In this run the area peaks after all leaf tips have appeared, then declines
 while the appeared count stays constant. A senescing leaf loses green area
-before it drops. These plots
-correspond to the model trajectories in panels 3D and 4D of the
-[leaf development study](https://doi.org/10.1093/aob/mcz060); the plots here
-are simulations, not the field observations.
+before it drops. [Hsiao et al. (2019)](@ref garlic-hsiao-2019) show these
+trajectories alongside the field observations in Figures 3D and 4D. The
+two plots above show simulations only.
 
 ## Compare appeared leaves with field counts
 
@@ -98,6 +98,7 @@ above for that question.
 visualize(Garlic.LeafAppearance; kind = :hierarchy)
 ```
 
-For the settings that affect **how large** a leaf can grow and **how fast** it
-elongates, see [Configure a Run](@ref garlic-config). To follow assimilated
-carbon into the bulb, continue to [Bulb Dry Mass](@ref garlic-bulb).
+For the rates behind the counts and the length of each leaf rank, continue
+to [Inside Leaf Development](@ref garlic-leaf-development). To change a leaf
+trait, see [Configure a Run](@ref garlic-config); to follow assimilated carbon,
+see [Bulb Dry Mass](@ref garlic-bulb).

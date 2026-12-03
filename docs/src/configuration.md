@@ -49,6 +49,12 @@ Increasing the reference length raises peak green area from about 478 to
 These are two simulations, not evidence that one setting fits field
 measurements better.
 
+[Woo and Yun (2026)](@ref garlic-woo-2026) varied 13 traits together on Namdo
+and Daeseo cultivar backgrounds under current and future Korean climates. In
+their southern mainland simulations, long leaves combined with slower tip
+appearance ranked well for dry bulb yield. The two Seattle curves above
+isolate leaf length; they do not reproduce that virtual-cultivar experiment.
+
 ## Which system owns the setting?
 
 | System | Setting (short name / alias) | What it controls |

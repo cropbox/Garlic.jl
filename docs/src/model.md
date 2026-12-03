@@ -50,7 +50,9 @@ the dry mass already in an organ.
 For the whole model, [open the system hierarchy as a zoomable SVG](assets/model-hierarchy.svg).
 Solid links show contained system types; dashed links show mixins. A type
 such as `NodalUnit` appears once even when the simulated plant has several
-nodes. You can generate the diagram with:
+nodes. This diagram labels systems by name; the boxes in the
+[leaf appearance flow diagram](@ref garlic-appearance-flow) show calculations
+within a single update instead. To draw the hierarchy:
 
 ```@example canopy
 g = visualize(Garlic.Model; kind = :hierarchy)
